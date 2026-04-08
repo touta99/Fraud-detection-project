@@ -27,14 +27,23 @@ Application Streamlit permettant de saisir ou téléverser une transaction
 et d'obtenir les prédictions des 3 modèles avec leurs probabilités et métriques.
 
 ## Structure du projet
+
 ├── creditcard.csv               # Dataset 
+
 ├── fraud_detection_models.ipynb # Notebook principal
+
 ├── app.py                       # Interface Streamlit
+
 ├── model_rf.joblib              # Modèle Random Forest sauvegardé
+
 ├── model_xgb.joblib             # Modèle XGBoost sauvegardé
+
 ├── model_lr.joblib              # Modèle Logistic Regression sauvegardé
+
 ├── scaler.joblib                # StandardScaler sauvegardé
+
 └── config.json                  # Features sélectionnées
+
 
 ## Installation
 pip install scikit-learn imbalanced-learn xgboost matplotlib seaborn joblib streamlit
