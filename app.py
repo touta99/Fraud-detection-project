@@ -135,17 +135,22 @@ if mode == "Classer une transaction":
             st.error("scaler.joblib introuvable.")
             st.stop()
 
-        processed = raw_df.copy()
-        if "Amount" in processed.columns and "Time" in processed.columns:
-            processed[["Amount", "Time"]] = scaler.transform(
-                processed[["Amount", "Time"]]
-            )
+        # Reconstruire un DataFrame avec toutes les colonnes attendues par le scaler
+        all_features = config["all_features"]
+        processed = pd.DataFrame(0.0, index=raw_df.index, columns=all_features)
+        for col in raw_df.columns:
+            if col in all_features:
+                processed[col] = raw_df[col].values
 
-        for f in SELECTED_FEATURES:
-            if f not in processed.columns:
-                processed[f] = 0.0
+        # Le scaler a été fit sur toutes les colonnes — on lui passe tout
+        processed_scaled = pd.DataFrame(
+            scaler.transform(processed),
+            columns=all_features,
+            index=processed.index
+        )
 
-        X_input = processed[SELECTED_FEATURES].values
+        # Sélectionner uniquement les features retenues pour les modèles
+        X_input = processed_scaled[SELECTED_FEATURES].values
 
         results = []
         if rf_model:
